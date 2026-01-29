@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardín Animado</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #fff0f5, #ffdde1);
+            overflow: hidden; /* Evita que aparezcan barras de scroll */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        h1 {
+            color: #d81b60;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            z-index: 10;
+            pointer-events: none; /* Para que no interfiera con los clics */
+        }
+
+        /* Estilo de las flores */
+        .flower {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Para ti 🌹</h1>
+
+    <script>
+        const flowerEmojis = ['🌹', '🌸', '🌷', '🌻', '🌺', '🌼'];
+
+        function createFlower() {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            
+            // Seleccionar un emoji aleatorio
+            flower.innerText = flowerEmojis[Math.floor(Math.random() * flowerEmojis.length)];
+            
+            // Posición horizontal aleatoria
+            flower.style.left = Math.random() * 100 + "vw";
+            
+            // Tamaño aleatorio
+            flower.style.fontSize = Math.random() * 20 + 20 + "px";
+            
+            // Duración de la caída aleatoria entre 3 y 8 segundos
+            const duration = Math.random() * 5 + 3;
+            flower.style.animationDuration = duration + "s";
+            
+            // Opacidad aleatoria
+            flower.style.opacity = Math.random();
+
+            document.body.appendChild(flower);
+
+            // Eliminar la flor después de que termine la animación
+            setTimeout(() => {
+                flower.remove();
+            }, duration * 1000);
+        }
+
+        // Crear una flor cada 300 milisegundos
+        setInterval(createFlower, 300);
+    </script>
+</body>
+</html>
